@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ritika 💕</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ff9ecf,#ff4d6d);
+overflow:hidden;
+color:white;
+text-align:center;
+position:relative;
+}
+
+/* ❤️ LOVE HEART BACKGROUND (ADDED) */
+body::before{
+content:"💖 💕 💗 💘 💞 💓 💝 💘 💗 💕 💖 💕 💗 💘 💞 💓";
+position:fixed;
+top:0;
+left:0;
+width:200%;
+height:200%;
+font-size:40px;
+opacity:0.08;
+pointer-events:none;
+animation:bgMove 40s linear infinite;
+}
+
+@keyframes bgMove{
+0%{transform:translate(0,0);}
+100%{transform:translate(-50%,-50%);}
+}
+
+/* Pages */
+.page{
+display:none;
+min-height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+}
+
+.active{
+display:flex;
+}
+
+/* Buttons */
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:18px;
+margin:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.yes-btn{
+background:#ff0055;
+color:white;
+}
+
+.no-btn{
+background:white;
+color:#ff0055;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* Floating hearts */
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* Confetti */
+.confetti{
+position:fixed;
+font-size:24px;
+animation:explode 1.2s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:translateY(0) scale(1);}
+100%{transform:translateY(-250px) scale(2);opacity:0;}
+}
+
+/* Love letter page */
+.corner-img{
+position:absolute;
+width:90px;
+height:90px;
+border:4px solid white;
+border-radius:12px;
+object-fit:cover;
+}
+
+.top-left{top:10px;left:10px;}
+.top-right{top:10px;right:10px;}
+.bottom-left{bottom:10px;left:10px;}
+.bottom-right{bottom:10px;right:10px;}
+
+.love-letter{
+margin-top:100px;
+max-width:90%;
+font-size:16px;
+line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h2>𝓡𝓲𝓽𝓱𝓲𝓴𝓪 𝓬𝓪𝓷 𝓲 𝓪𝓼𝓴 𝔂𝓸𝓾 𝓼𝓸𝓶𝓮𝓽𝓱𝓲𝓷𝓰 𝓫𝓪𝓫𝔂? 💕</h2>
+<button id="continueBtn">𝙘𝙤𝙣𝙩𝙞𝙣𝙪𝙚</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h2>𝓡𝓲𝓽𝓱𝓾𝓾𝓾, 𝓦𝓲𝓵𝓵 𝔂𝓸𝓾 𝓫𝓮 𝓶𝔂 𝓿𝓪𝓵𝓮𝓷𝓽𝓲𝓷𝓮 𝓽𝓸𝓭𝓪𝔂? 💘</h2>
+<button class="yes-btn" id="yesBtn">YES 💖</button>
+<button class="no-btn" id="noBtn">NO</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3" style="position:relative;">
+<img src="pic1.jpg" class="corner-img top-left">
+<img src="pic2.jpg" class="corner-img top-right">
+<img src="pic3.jpg" class="corner-img bottom-left">
+<img src="pic4.jpg" class="corner-img bottom-right">
+
+<div class="love-letter">
+<h2>𝓜𝔂 𝓵𝓸𝓿𝓮 𝓯𝓸𝓻 𝔂𝓸𝓾 𝓱𝓪𝓼 𝓷𝓸 𝓵𝓲𝓶𝓲𝓽𝓼 𝓫𝓪𝓫𝔂𝔂 𝓰𝓾𝓻𝓵💞😘</h2>
+<p>
+We’ve been together for 6 weeks, 42 days, 1,008 hours, and 60,480 minutes, and every single moment with you has meant so much to me💕🫶.
+I still remember the first day I messaged you, it was on Dec 28 at 8:43pm and that I’m so grateful for every moment we share.
+From the moment you came into my life, everything changed in the best way.
+You didn’t just become my girlfriend, you became my safe place, my favorite person, my best friend, and the one I want to tell everything to.
+You make the ordinary feel special, the bad days feel manageable, and the good days even better just by being in them.
+Being with you has taught me what real love feels like not just the butterflies, but the comfort, the trust, the patience, and the choice to care every single day.
+You make me want to be a better person, not because you ask me to, but because loving you makes me want to grow, improve, and be the best version of myself for us.
+Thank you for loving me the way you do.
+Thank you for your patience, your kindness, your warmth, and your heart.
+Thank you for choosing me, for standing by me, and for believing in us.
+I don’t take any of that for granted not for a second.🤌💌
+</p>
+</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+let noCount = 0;
+let yesScale = 1;
+
+function showPage(num){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+num).classList.add("active");
+}
+
+document.getElementById("continueBtn").addEventListener("click", function(){
+showPage(2);
+});
+
+document.getElementById("noBtn").addEventListener("click", function(){
+
+const texts=[
+"please",
+"last chance bbyg",
+"plzz vave",
+"ente muth alley",
+"ente baby alley",
+"ente ponn alley",
+"ente kuttu alley",
+"ente vave alley"
+];
+
+if(noCount < texts.length){
+this.innerText = texts[noCount];
+}else{
+this.innerText = texts[texts.length-1];
+}
+
+noCount++;
+yesScale += 0.2;
+document.getElementById("yesBtn").style.transform = "scale("+yesScale+")";
+});
+
+document.getElementById("yesBtn").addEventListener("click", function(){
+
+for(let i=0;i<30;i++){
+let c=document.createElement("div");
+c.innerHTML="💖";
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),1200);
+}
+
+setTimeout(()=>showPage(3),800);
+});
+
+setInterval(function(){
+let h=document.createElement("div");
+h.innerHTML="💗";
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},500);
+
+});
+</script>
+
+</body>
+</html>
